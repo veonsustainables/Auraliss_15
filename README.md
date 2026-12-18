@@ -11,9 +11,9 @@ Open the address shown in the terminal. `npm run build` checks the code and buil
 
 ## Publish on GitHub Pages
 
-`.github/workflows/pages.yml` builds the site and publishes it on every push to `main`. The site is then served at `https://veonsustainables.github.io/Auraliss_14/`.
+`.github/workflows/pages.yml` builds the site and publishes it on every push to `main`. The site is then served at `https://veonsustainables.github.io/Auraliss_15/`.
 
-One-time setup: in the repository, open **Settings → Pages** and choose **Source: GitHub Actions** (the workflow can also enable this itself). Then run the workflow from the **Actions** tab, or push to `main`.
+One-time setup: in the repository, open **Settings → Pages** and choose **Source: GitHub Actions**. Then run the workflow from the **Actions** tab, or push to `main`.
 
 Internal links are written with `link()` from `src/lib/link.ts`, so they work at the root and in the repository folder. Write a new link the same way.
 
