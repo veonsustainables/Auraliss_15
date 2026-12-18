@@ -1,0 +1,51 @@
+---
+/** Services: one block comes apart into sensing, data and control, and a signal runs through all three. */
+import '../../styles/sequences.css';
+import { services } from '../../data/sequences';
+import { dice } from '../../lib/dice';
+const { title, items } = services.layers, random = dice(31);
+const dots = Array.from({ length: 49 }, (_, i) => ({ x: 22 + (i % 7) * 26, y: 22 + Math.floor(i / 7) * 26, r: 2 + random() * 5 }));
+const waves = [0, 1, 2, 3, 4].map((k) => `M16 ${36 + k * 32}` + Array.from({ length: 12 }, (_, i) => `l14 ${((i % 2 ? 1 : -1) * (4 + random() * 16)).toFixed(0)}`).join(''));
+---
+
+<section class="seq layers" data-scene="studio" data-air='{"auraX":0.4,"floor":0}' data-seq="layers">
+  <div class="seq__hold">
+    <div class="words">
+      <h2>{title}</h2>
+      <ol>{items.map((l) => <li><h3>{l.name}</h3><p>{l.text}</p></li>)}</ol>
+    </div>
+    <div class="space" aria-hidden="true">
+      <div class="stack">
+        <div class="plate"><svg viewBox="0 0 200 200">{dots.map((d) => <circle cx={d.x} cy={d.y} r={d.r}></circle>)}</svg></div>
+        <div class="plate"><svg viewBox="0 0 200 200">{waves.map((d) => <path class="trace" d={d}></path>)}</svg></div>
+        <div class="plate"><svg viewBox="0 0 200 200"><rect x="24" y="24" width="64" height="64" rx="4"></rect><rect x="112" y="24" width="64" height="30" rx="4"></rect><rect x="112" y="72" width="64" height="104" rx="4"></rect><rect x="24" y="112" width="64" height="64" rx="4"></rect><path class="trace" d="M88 56H112M144 54V72M112 144H88M56 112V88"></path></svg></div>
+        <i class="signal"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .seq__hold { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; }
+  .words { display: grid; gap: var(--s5); }
+  ol { display: grid; gap: var(--s4); }
+  li { padding-left: var(--s4); border-left: 1px solid var(--line); transition: border-color var(--t-ui); }
+  li[data-lit] { border-color: var(--turquoise); }
+  h3 { font-size: var(--size-heading); margin-bottom: var(--s2); }
+  li p { color: var(--text-soft); line-height: 1.45; max-width: 24rem; }
+  .space { --size: min(21rem, 40svh, 62vw); display: grid; place-items: center; perspective: 90rem; }
+  .stack { position: relative; width: var(--size); height: var(--size); transform-style: preserve-3d; transform: rotateX(57deg) rotateZ(-42deg); }
+  .plate { position: absolute; inset: 0; border-radius: 0.25rem 1.5rem 0.25rem 1.5rem; background: rgb(0 0 0 / 0.62); box-shadow: inset 0 0 0 1.5px var(--line-strong), 0 0 4rem rgb(44 221 203 / 0.08); transform: translateZ(calc((1 - var(--i)) * var(--size) * 0.62)); transition: box-shadow var(--t-ui); }
+  .plate:nth-child(1) { --i: 2; } .plate:nth-child(2) { --i: 1; } .plate:nth-child(3) { --i: 0; }
+  .plate[data-lit] { box-shadow: inset 0 0 0 1.5px var(--turquoise), 0 0 5rem rgb(44 221 203 / 0.28); }
+  .plate circle { fill: var(--turquoise); opacity: 0.85; }
+  .plate rect { fill: rgb(44 221 203 / 0.16); stroke: var(--turquoise); stroke-width: 1.5; }
+  .plate svg { width: 100%; height: 100%; }
+  .signal { position: absolute; left: 50%; top: 50%; width: 0.9rem; height: 0.9rem; margin: -0.45rem; border-radius: 50%; background: var(--white); box-shadow: 0 0 1.5rem 0.4rem var(--turquoise); opacity: 0; }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) {
+    .seq__hold { grid-template-columns: minmax(0, 1fr); }
+    .space { order: -1; --size: min(26svh, 50vw); height: 40svh; }
+    ol { gap: var(--s3); } .words { gap: var(--s4); }
+    h3 { margin-bottom: var(--s1); }
+  }
+</style>

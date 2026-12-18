@@ -1,7 +1,7 @@
 ---
 import { link } from '../lib/link';
 /**
- * An empty box that keeps room for a robot or a machine. The stage draws it there, so it never sits on top of text.
+ * An empty box that keeps room for a character or a machine. The stage draws it there, so it never sits on top of text.
  * Without the stage, a still picture is shown instead. `npm run stills` makes those pictures.
  */
 import type { Direction } from '../stage/score';
@@ -24,8 +24,8 @@ interface Props {
 }
 const { actor, class: cls, id, enter = 'here', ask = {}, size, still, describe = false, ...rest } = Astro.props;
 const text = {
-  zyren: 'Zyren, a white robot that hovers inside a cloak of long floating blades, with a single line of light for eyes',
-  ayam: 'Ayam, a black four-legged robot with one large round lens, upright ears and a thin jointed tail',
+  zyren: 'Zyren, a white moth spirit with a soft collar, feathered antennae and large sea-green wings',
+  ayam: 'Ayam, a small cream-coloured creature with big ears, a ringed tail and a turquoise scarf, holding a wrench and a device with a hologram of a motor',
   motor: 'A gear motor', twin: 'A digital twin of the motor, drawn in light', cell: 'A white industrial arm over a conveyor, assembling a motor',
   kiln: 'Kiln, an agent shown as a cube of small blocks that keeps rearranging itself', murmur: 'Murmur, an agent shown as a flock of small bright slivers moving as one',
 }[actor];

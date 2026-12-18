@@ -83,8 +83,8 @@ async function photograph(size, path) {
   mkdirSync(folder, { recursive: true });
   const { context, page } = await open(size, path, false);
   if (path === '/') {
-    // The loader is gone in a moment, so it is caught with the robots' files held back.
-    await page.route('**/models/*.bin', async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); });
+    // The loader is gone in a moment, so it is caught with the characters' files held back.
+    await page.route('**/{models,characters}/*', async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); });
     await page.goto(origin + path, { waitUntil: 'commit' });
     await page.waitForSelector('[data-loader-count]');
     await page.waitForTimeout(900);
@@ -94,7 +94,7 @@ async function photograph(size, path) {
   if (path === '/') {
     await page.waitForFunction(() => !document.documentElement.classList.contains('loading') || document.querySelector('[data-enter]:not([hidden])'), null, { timeout: 30000 });
     const muted = page.locator('[data-enter-with="muted"]');
-    if (await muted.isVisible().catch(() => false)) { await page.waitForTimeout(900); await shot(page, join(folder, '00-loader-choice.jpg')); await muted.click(); }
+    if (await page.evaluate(() => document.documentElement.classList.contains('loading'))) { await muted.waitFor(); await page.waitForTimeout(900); await shot(page, join(folder, '00-loader-choice.jpg')); await muted.click(); }
   }
   await page.waitForFunction(() => document.documentElement.classList.contains('stage-on') && !document.documentElement.classList.contains('loading'), null, { timeout: 30000 });
   await page.waitForTimeout(4200);

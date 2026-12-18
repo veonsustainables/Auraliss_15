@@ -1,0 +1,30 @@
+---
+/** Blog post: the list of contents stays beside the text and shows where you are. */
+import '../../styles/sequences.css';
+import { blog } from '../../data/sequences';
+interface Props { headings: { depth: number; slug: string; text: string }[] }
+const items = Astro.props.headings.filter((h) => h.depth === 2);
+---
+
+{items.length > 1 && (
+  <nav class="rail" aria-label={blog.rail} data-seq="rail">
+    <i aria-hidden="true"></i>
+    <ol>{items.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+  </nav>
+)}
+
+<style>
+  .rail { position: sticky; top: calc(var(--header-h) + var(--s6)); align-self: start; width: min(17rem, 22vw); padding-left: var(--s4); font-size: var(--size-small); }
+  .rail > i { position: absolute; left: 0; top: 0; bottom: 0; width: 1.5px; background: linear-gradient(var(--turquoise) calc(var(--read, 0) * 100%), var(--line) calc(var(--read, 0) * 100%)); }
+  ol { display: grid; gap: var(--s3); }
+  a { display: block; color: var(--text-soft); line-height: 1.35; opacity: 0.6; transition: opacity var(--t-ui), color var(--t-ui), translate var(--t-ui) var(--ease-settle); }
+  a:hover { opacity: 1; }
+  a[aria-current] { opacity: 1; color: var(--white); translate: 0.35rem 0; }
+  /* No room beside the text: the heading itself shows where you are. */
+  @media (max-width: 62rem), (max-aspect-ratio: 1/1) {
+    .rail { display: none; }
+    :global(.prose h2) { position: relative; }
+    :global(.prose h2)::before { content: ''; position: absolute; left: -0.8rem; top: 0.12em; bottom: 0.06em; width: 2px; background: var(--turquoise); transform: scaleY(0); transform-origin: top; transition: transform var(--t-ui) var(--ease-settle); }
+    :global(.prose h2[data-reading])::before { transform: none; }
+  }
+</style>

@@ -2,6 +2,8 @@
 
 Every moving sequence on the site at tag `v2-frozen`, before update v2.1. No new sequence may repeat one of these.
 
+The second part lists what v2.1 added. How the characters move now is in [characters.md](characters.md).
+
 Three things hold everywhere, and new sequences should follow them:
 
 - The script never pins or forces the scroll. Where a picture holds still, it is a plain sticky box and the words pass at normal speed.
@@ -106,15 +108,48 @@ Only S1 to S6, with S7 at the end of Research. On Research, one question fills t
 
 ---
 
-## Ideas in the v2.1 pool that already exist here
+# Added in v2.1
 
-| Page | Idea | Clashes with | Plan for step 4 |
-|---|---|---|---|
-| Digital Twin | Reality-to-twin slider wipes across a machine | V1, D1, H4 | Drop |
-| Digital Twin | Layers peel apart and reassemble | A2, and the end of D2 | Keep only as flat layers of data, not machine parts |
-| Ayam | Parts tree builds as an exploded view | A2, on the same page | Keep the tree, leave out the explosion |
-| Services | Stack of layers separates in 3D | Near the idea above | Only one of the two pages gets it |
-| Home | Showcase opens through an iris mask | H5 is in the same place | The iris opens first, then H5 plays unchanged |
-| Home | Testimonials on a 3D ring | H6 is in the same place | Skip, or replace H6 if you allow it |
+Same line weights, colours, easing and timing as above. One lead movement at a time. Every one has a simpler version for phones, and without motion the finished picture is simply there. Copy is in `src/data/sequences.ts`, code in `src/motion/sequences/`, markup in `src/components/seq/`.
 
-The pool has no ideas for **Agents** and **Page not found**. Agents will get two new sequences of its own. Page not found stays as it is.
+| Page | Sequence | On phones |
+|---|---|---|
+| Home | **Decoded statement.** The lines rise as before, but their letters are unreadable until a light has read them. | Fewer letters change at once. |
+| Home | **Shutter.** The full-screen scene opens through a round shutter with corner marks and a clock that counts the scroll. Then the scene plays as before. | No clock. |
+| Home | **Net of questions.** Points circle three questions, come closer and link. Illustrative. | Fewer points, no drift. |
+| Home | **Light over the team.** One light passes over the portraits and uncovers them. | Both portraits of a row at once. |
+| Home | **The name.** It stretches with the speed of the scroll, springs back, and four lines start up below it. | Smaller stretch, no typing. |
+| Services | **Three layers.** One block comes apart into sensing, data and control. A signal rises through them. | Above the text, smaller gaps. |
+| Services | **Calmer line.** A nervous line draws itself, settles and climbs. Illustrative. | Lower drawing. |
+| Factory Automation | **Ladder logic.** The diagram draws, then each rung lights up when both conditions are true. | Labels below each other. |
+| Factory Automation | **Sorting.** Mixed pieces run along a belt, lean into the turn and stop in their lane. | Larger pieces, lanes as a list. |
+| Digital Twin | **In step.** The twin's pulse trails behind the machine's, overshoots once and locks. Illustrative. | Fewer points. |
+| Digital Twin | **Four futures.** Today branches into four. Three fade, the chosen one stays. | Names beside short branches. |
+| Products | **Conversation.** Each line runs across from one to the other, and the other one reacts. | Characters above the lines. |
+| Products | **Orbits.** Two ring systems come together around one centre. | Smaller rings. |
+| Ayam | **Dimension lines.** They grow around the closed machine, as on a drawing. No numbers. | Text above the machine. |
+| Ayam | **Parts tree.** Branches grow, then the parts take their places. Ayam watches, and hops at the end. | Ayam above the tree. |
+| Zyren | **Dial.** A ring of three parts jumps to Admin, Advisor and Decision and locks. | One role at a time below the dial. |
+| Zyren | **Gates.** A recommendation waits at four gates. The last one is yours. | Vertical. |
+| Agents | **Sentence to tool.** The words of a request fly to their places in a small tool. | Tool below the sentence. |
+| Agents | **One signal.** A restless field falls quiet, and one reading is left standing. Illustrative. | A third fewer bars. |
+| Research | **Staircase of papers.** It turns and climbs with the scroll. Placeholder. | Below the text, no drift. |
+| Research | **Years.** A marker slides along and lights up each step. Placeholder data. | Vertical. |
+| Blog | **Hand of cards.** The notes open like a fan. Each card is a link. | Three cards. |
+| Blog | **Magnetic topics.** Loose posts are pulled to their topic. A topic can also be pressed. | Small offsets only. |
+| Blog post | **Contents rail.** It stays beside the text and shows where you are. | A line beside the heading you are reading. |
+| Contact | **System check.** The fields come up one by one, each with a tick. | Faster. |
+| Contact | **Packet.** When the form is complete, particles stream away past the two characters. The message still says that nothing was sent. | Fewer particles. |
+
+## Ideas from the pool that were left out
+
+| Page | Idea | Why |
+|---|---|---|
+| Home | Testimonials on a 3D ring | The testimonials already move in depth (H6), and that is frozen. |
+| Home | Blog preview in two rows | There are only three posts. |
+| Digital Twin | Reality-to-twin slider | The same as V1, D1 and H4. |
+| Digital Twin | Layers peel apart | Services has the layers now. |
+| Products | Spec lines with dimension arrows | Ayam has the dimension lines. |
+| Ayam | The tree as an exploded view | The same page already opens the machine (A2). |
+
+Page not found has no new sequence. Nothing was planned for it.

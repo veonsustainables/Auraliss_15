@@ -1,0 +1,31 @@
+---
+/** Home: points circle three questions, come closer and link into a net. */
+import '../../styles/sequences.css';
+import { home } from '../../data/sequences';
+import { dice } from '../../lib/dice';
+const { title, note } = home.graph;
+const random = dice(77), hubs = [[210, 250], [520, 150], [800, 290]];
+const nodes = hubs.flatMap(([x, y], h) => Array.from({ length: 7 }, (_, i) => { const a = (i / 7) * 6.283 + random() * 0.5, r = 70 + random() * 75; return { h, a, r, x: Math.round(x! + Math.cos(a) * r), y: Math.round(y! + Math.sin(a) * r * 0.72), s: 2.5 + random() * 3.5, far: i > 3 }; }));
+// Each point cites its question, and some cite a point of another question.
+const links = [...nodes.map((n, i) => [i, -1 - n.h]), [2, 9], [1, 8], [5, 10], [8, 15], [12, 16], [9, 19], [13, 17], [3, 18]] as [number, number][];
+const at = (i: number) => (i < 0 ? { x: hubs[-1 - i]![0]!, y: hubs[-1 - i]![1]! } : nodes[i]!);
+---
+
+<section class="band graph" data-scene="silk" data-air='{"auraX":-0.3,"power":0.3}' data-seq="graph">
+  <h2 data-reveal>{title}</h2>
+  <svg class="plot" viewBox="0 0 1000 440" aria-hidden="true">
+    {links.map(([a, b]) => <path class:list={['trace', 'trace--soft', { far: (a >= 0 && nodes[a]!.far) || (b >= 0 && nodes[b]!.far) }]} data-link={`${a},${b}`} d={`M${at(a).x} ${at(a).y}L${at(b).x} ${at(b).y}`}></path>)}
+    {nodes.map((n) => <circle class:list={['dot', { far: n.far }]} data-node={`${n.h},${n.a.toFixed(3)},${n.r.toFixed(1)}`} cx={n.x} cy={n.y} r={n.s}></circle>)}
+    {hubs.map(([x, y]) => <g class="hub"><circle cx={x} cy={y} r="17"></circle><circle class="core" cx={x} cy={y} r="6"></circle></g>)}
+  </svg>
+  <p class="seq__note" data-rise>{note}</p>
+</section>
+
+<style>
+  .graph { align-content: center; min-height: 100svh; }
+  svg { max-height: 56svh; }
+  .dot { fill: var(--turquoise-50); }
+  .hub circle { fill: none; stroke: var(--turquoise); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .hub .core { fill: var(--white); stroke: none; }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) { .graph { min-height: 0; overflow-x: clip; } svg { width: 128%; margin-left: -14%; } .far { display: none; } .dot { r: 7px; } .hub circle { r: 24px; } .hub .core { r: 10px; } }
+</style>

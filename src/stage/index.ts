@@ -1,6 +1,6 @@
 /**
  * The stage: one full-screen canvas behind the whole site. It starts once and is never rebuilt.
- * Sections choose the weather with data-scene. Marks choose which robot or machine stands where.
+ * Sections choose the weather with data-scene. Marks choose which character or machine stands where.
  * Only what a page needs is loaded.
  */
 import { DirectionalLight, HemisphereLight, PerspectiveCamera, Scene, Vector2, WebGLRenderer } from 'three';
@@ -45,7 +45,7 @@ export async function createStage(canvas: HTMLCanvasElement, videos: string[]) {
     renderer.setSize(W, H, false);
     picture.resize(W, H, ratio);
     camera.aspect = W / H;
-    // At this distance one unit is one pixel, so robots can be placed in the layout like any other element.
+    // At this distance one unit is one pixel, so characters can be placed in the layout like any other element.
     const far = H / 2 / Math.tan((FOV * Math.PI) / 360);
     camera.position.set(0, 0, far);
     camera.near = far * 0.2;
@@ -60,8 +60,7 @@ export async function createStage(canvas: HTMLCanvasElement, videos: string[]) {
   const cast = new Map<ActorName, Actor>(), making = new Map<ActorName, Promise<void>>();
   async function make(name: ActorName): Promise<Actor> {
     if (name === 'zyren' || name === 'ayam') {
-      const [{ ZyrenActor, AyamActor }, model] = await Promise.all([import('./robots/cast'), loadModel(name)]);
-      return name === 'zyren' ? new ZyrenActor(model, env) : new AyamActor(model, env);
+      return name === 'zyren' ? new (await import('./characters/zyren')).ZyrenActor(small) : new (await import('./characters/ayam')).AyamActor(env, small);
     }
     if (name === 'motor' || name === 'twin') {
       const [{ MotorActor }, model] = await Promise.all([import('./machines/motor'), loadModel('motor')]);
@@ -113,7 +112,7 @@ export async function createStage(canvas: HTMLCanvasElement, videos: string[]) {
     return ready.then(() => {});
   }
 
-  /** How far a section has moved from its place, in screen heights. Robots, floor and horizon move by the same amount. */
+  /** How far a section has moved from its place, in screen heights. Characters, floor and horizon move by the same amount. */
   function moved(s: Section) {
     const r = s.hold.getBoundingClientRect();
     if (r.height < H * 0.98) return (H / 2 - (r.top + r.height / 2)) / H;
@@ -201,8 +200,8 @@ export async function createStage(canvas: HTMLCanvasElement, videos: string[]) {
     atmosphere.uniforms.uPointer.value.copy(lean);
     atmosphere.update(dt);
 
-    // Robots take their light from the aura behind them.
-    const view: View = { W, H, dt, time, pointer, actors: cast, quick, narrow: narrow.matches };
+    // Characters take their light from the aura behind them.
+    const view: View = { W, H, dt, time, pointer, actors: cast, quick, narrow: narrow.matches, air: now, ratio };
     key.intensity = now.key * 1.5;
     rim.intensity = now.rim * 1.7;
     rim.position.set(now.auraX * (W / H) * 0.5 + 0.12, now.auraY + shift * 0.45 + 0.35, -0.75);

@@ -1,0 +1,29 @@
+/* Shared by the scroll sequences of v2.1. Colours, type, space and timing are the site's own tokens. */
+
+/* The picture stays in view while the page scrolls on at its own speed. */
+.seq { position: relative; height: 240svh; padding: 0 var(--gutter); }
+.seq__hold { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; gap: var(--s5); padding: calc(var(--header-h) + var(--s3)) 0 var(--s5); }
+/* Without a sticky picture. */
+.band { position: relative; padding: var(--space-section) var(--gutter); display: grid; gap: var(--s6); }
+.seq h2, .band h2 { font-size: var(--size-title); max-width: 16ch; }
+.seq__note { font-size: var(--size-small); color: var(--text-soft); max-width: 30rem; }
+
+/* Lines that draw themselves. They stay equally thin however large the drawing is. */
+.trace { fill: none; stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.trace--soft { stroke: var(--line-strong); stroke-width: 1; }
+.trace--strong { stroke-width: 2.5; }
+svg.plot { width: 100%; height: auto; overflow: visible; }
+
+/* Team portraits: the light that uncovers them. src/motion/sequences/home.ts moves it. */
+.frame[data-sweep] { position: relative; }
+.frame[data-sweep]::after { content: ''; position: absolute; inset: 0 auto 0 var(--sweep, 0%); width: 38%; translate: -100%; background: linear-gradient(90deg, transparent, rgb(44 221 203 / 0.28) 70%, rgb(255 255 255 / 0.95)); border-right: 2px solid var(--turquoise); opacity: var(--lit, 0); pointer-events: none; }
+
+@media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) {
+  .seq { height: 185svh; }
+  .seq__hold { gap: var(--s4); }
+  .band { gap: var(--s5); }
+}
+
+/* Still versions: the finished picture, in the normal flow of the page. */
+html[data-motion='reduce'] .seq, html:not(.js) .seq { height: auto; }
+html[data-motion='reduce'] .seq__hold, html:not(.js) .seq__hold { position: relative; height: auto; padding: var(--space-section) 0; }

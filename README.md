@@ -45,20 +45,37 @@ All copy is draft. Anything that starts with "Placeholder" needs real content. W
 
 | Name | What | Where it appears |
 |---|---|---|
-| **Ayam** | Robot. Black, four legs, one lens. Walks, crouches, sits. | Home (no text about him), Products, his own page, Contact, 404 |
-| **Zyren** | Robot. White, hovers in a cloak of blades that open. | Home (no text about her), Products, her own page, Contact |
+| **Ayam** | The engineer. A small, soft, curious creature with big ears, a ringed tail and a scarf. Walks, crouches, sits. | Home (no text about him), Products, his own page, Digital Twin, Contact, 404 |
+| **Zyren** | The overview. A white moth spirit, calm and exact, with wings that fold like a cloak. Hovers and glides. | Home (no text about her), Products, her own page, Contact |
 | **Kiln** | Software agent that builds. 125 blocks that rearrange into what it makes. | Agents page only |
 | **Murmur** | Software agent that listens. A flock that gathers where something changed. | Agents page only |
 
-## Place a robot or a machine
+## Place a character or a machine
 
-Put an empty box in the layout. The stage draws the robot inside it, so it never sits on text:
+Put an empty box in the layout. The stage draws the character inside it, so it never sits on text:
 
 ```astro
-<Mark actor="ayam" class="my-box" enter="walk-right" ask={{ yaw: -30, sit: 1 }} describe />
+<Mark actor="ayam" class="my-box" ask={{ look: 'other', crouch: 1 }} describe />
 ```
 
-`ask` says how it stands: `yaw`, `look`, `sit`, `crouch`, `open`, `zoom` and more, listed in `src/stage/score.ts`. To change it while someone scrolls, put `data-cue='{"ayam":{"sit":1}}'` on the steps inside a `data-steps` list. Robots do only what they are asked to do. Scrolling alone never moves them.
+`ask` says how it stands: `look`, `crouch`, `tilt`, `zoom`, `sit`, `open` (Zyren's wings: 0 folded, 0.5 at rest, 1 wide) and more, listed in `src/stage/score.ts`. To change it while someone scrolls, put `data-cue='{"zyren":{"open":1}}'` on the steps inside a `data-steps` list. Scrolling alone never moves them. `enter="descend"` lets Zyren glide in. Short performances are `act`: `hop`, `perk`, `twirl` for Ayam, `flare`, `nod`, `ruffle` for Zyren, and `blink` for both.
+
+Everything else they do by themselves, at random moments: blinking, looking around, ear flicks, ruffling feathers. [docs/characters.md](docs/characters.md) describes it.
+
+## Change the characters, or add clips
+
+They are made in code, in `src/stage/characters/`. Colours are at the top of `ayam.ts` and `zyren.ts`. [docs/characters.md](docs/characters.md) explains the rest. After a change, photograph the still pictures for visitors without motion (the dev server has to run on port 4331):
+
+```
+npm run stills -- ayam
+npm run stills -- zyren
+```
+
+The characters need no video clips. If you want to show one anyway, put it into `characters/<name>/<action>/`, for example `characters/ayam/wave/wave.mp4`. `characters/SHOTLIST.md` has ready prompts. Clips are not played yet: they have to be built in first.
+
+## Scroll sequences
+
+[docs/motion-inventory.md](docs/motion-inventory.md) lists them all. Those added in v2.1 have their text in `src/data/sequences.ts`. To remove one, delete its line in the page, for example `<Graph />` in `src/pages/index.astro`. Posts are sorted into topics on the Blog page by the list `of` in the same data file.
 
 ## Set the light of a section
 
@@ -88,11 +105,11 @@ Browsers allow sound only after a click, tap or key press. A first visit to the 
 
 ## Change a model
 
-The robots and machines are original shapes described in code, in `scripts/models/`. After a change:
+The machines are original shapes described in code, in `scripts/models/`. After a change:
 
 ```
-npm run models -- ayam
-npm run stills -- ayam
+npm run models -- motor
+npm run stills -- motor
 ```
 
 `models` rebuilds the file in `public/models/`. `stills` photographs it for visitors who see the site without motion. It needs the dev server running on port 4331, and Playwright (`npm i --no-save playwright`).
@@ -103,6 +120,6 @@ npm run stills -- ayam
 
 ## How it works
 
-- **Stage** (`src/stage/`): one Three.js canvas behind every page. It is kept when the page changes, so the background never restarts. `atmosphere.ts` paints the air, `picture.ts` puts each frame together, `actor.ts` places the robots. A page loads only the models it shows.
-- **Motion** (`src/motion/`): `scenes.ts` runs the steps of a scene, `reveal.ts` brings in text, `pages/` holds what only one page does. The page always scrolls at its normal speed. Nothing is pinned by script.
+- **Stage** (`src/stage/`): one Three.js canvas behind every page. It is kept when the page changes, so the background never restarts. `atmosphere.ts` paints the air, `picture.ts` puts each frame together, `actor.ts` places characters and machines. A page loads only what it shows.
+- **Motion** (`src/motion/`): `scenes.ts` runs the steps of a scene, `reveal.ts` brings in text, `sequences/` holds the scroll sequences of v2.1, `pages/` holds what only one page does. The page always scrolls at its normal speed. Nothing is pinned by script.
 - **Without motion**: visitors who prefer reduced motion, or who use the switch in the footer, get still pictures and the same content. The same applies without WebGL.

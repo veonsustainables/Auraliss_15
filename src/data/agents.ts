@@ -1,5 +1,5 @@
 /**
- * DRAFT copy for the Agents page. Kiln and Murmur are software. They are not the robots Ayam and Zyren.
+ * DRAFT copy for the Agents page. Kiln and Murmur are software. They are not the characters Ayam and Zyren.
  * The workspace is a guided demonstration: every answer is written here in advance and uses example data.
  */
 export const agents = {

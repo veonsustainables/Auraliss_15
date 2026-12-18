@@ -1,4 +1,4 @@
-/** Contact: both robots watch the field being filled in, and answer when the message is checked. */
+/** Contact: both characters watch the field being filled in, and answer when the message is checked. */
 import { cue, watch } from '../../stage/score';
 
 export default function contact() {

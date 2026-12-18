@@ -1,5 +1,5 @@
 /**
- * Puts each frame together: the air, the robots, their reflection in the floor, the glow of bright parts,
+ * Puts each frame together: the air, the characters, their reflection in the floor, the glow of bright parts,
  * the daylight of light sections, and a little film grain. Passes that are not needed are skipped.
  */
 import {
@@ -65,15 +65,14 @@ export function createPicture(renderer: WebGLRenderer, samples: number) {
 
       if (uActors > 0.001) {
         // Polished floor: the reflection is softened more the further it is from the feet.
-        vec3 back = vec3(0.0); float a = 0.0;
+        vec3 back = vec3(0.0); float a = 0.0, keep = 1.0 - smoothstep(uLimit - 0.13, uLimit, y);
         if (uReflect > 0.0) {
           float j = hash(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5;
           for (int i = 0; i < 7; i++) { float k = (float(i) - 3.0 + j) / 3.0; vec4 m = texture(uMirror, vUv + vec2(k * 0.0016, k * 0.0095)); back += m.rgb; a += m.a; }
           back /= 7.0; a /= 7.0;
           vec3 shown = screen(tone(back / max(a, 0.001)));
-          c = mix(c, shown, clamp(a, 0.0, 1.0) * mix(0.5, 0.2, day) * uActors * uShow);
+          c = mix(c, shown, clamp(a, 0.0, 1.0) * mix(0.5, 0.2, day) * keep * uActors * uShow);
         }
-        float keep = 1.0 - smoothstep(uLimit - 0.13, uLimit, y);
         vec4 w = texture(uWorld, vUv);
         vec3 solid = screen(tone(w.rgb / max(w.a, 0.001)));
         c = mix(c, solid, clamp(w.a, 0.0, 1.0) * keep * uActors * uShow);
@@ -89,7 +88,7 @@ export function createPicture(renderer: WebGLRenderer, samples: number) {
 
   return {
     uniforms,
-    /** The robots alone, on a transparent ground. */
+    /** The characters alone, on a transparent ground. */
     layer: world,
     resize(w: number, h: number, ratio: number) {
       const W = Math.round(w * ratio), H = Math.round(h * ratio);
@@ -101,7 +100,7 @@ export function createPicture(renderer: WebGLRenderer, samples: number) {
       glow.forEach(([a, b], i) => { const s = 4 * 2 ** i; a.setSize(Math.ceil(W / s), Math.ceil(H / s)); b.setSize(Math.ceil(W / s), Math.ceil(H / s)); });
     },
     air(material: ShaderMaterial) { pass(material, air); },
-    /** Draws the robots and machines. `reflect` is called around the second, mirrored drawing. */
+    /** Draws the characters and machines. `reflect` is called around the second, mirrored drawing. */
     world(actors: Scene, view: Camera, reflect: ((on: boolean) => void) | null) {
       renderer.setRenderTarget(world);
       renderer.clear();

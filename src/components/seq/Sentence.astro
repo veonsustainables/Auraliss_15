@@ -1,0 +1,40 @@
+---
+/** Agents: the words of a request leave their sentence and become the parts of a small tool. */
+import '../../styles/sequences.css';
+import { agents } from '../../data/sequences';
+const { title, words, note } = agents.sentence, [call, verb, thing, where, why, please] = words;
+---
+
+<section class="seq sentence" data-scene="silk" data-air='{"auraX":0.1,"power":0.25}' data-seq="sentence">
+  <div class="seq__hold">
+    <h2>{title}</h2>
+    <p class="said">{words.map((w, i) => <><span data-word={i}>{w}</span>{' '}</>)}</p>
+    <div class="tool" aria-hidden="true">
+      <i class="frame-line"></i>
+      <span class="bar"><b data-slot="3">{where}</b><u></u></span>
+      <span class="big"><b data-slot="2">{thing}</b><i class="digits"><s></s><s></s><s></s></i></span>
+      <span class="field"><b data-slot="4">{why}</b><u></u></span>
+      <span class="press"><b data-slot="1">{verb}</b></span>
+    </div>
+    <p class="seq__note">{note}<span hidden>{call}{please}</span></p>
+  </div>
+</section>
+
+<style>
+  .seq__hold { gap: var(--s4); justify-items: start; }
+  .said { font-size: var(--size-title); font-weight: var(--weight-display); letter-spacing: -0.03em; line-height: 1.12; max-width: 24ch; }
+  .said span { display: inline-block; }
+  .tool { position: relative; justify-self: end; width: min(100%, 34rem); padding: var(--s4); display: grid; gap: var(--s3); border-radius: 0.25rem 1.5rem 0.25rem 1.5rem; background: var(--panel); margin-top: calc(var(--s5) * -1); }
+  .frame-line { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .tool b { font-weight: var(--weight-strong); font-size: var(--size-body); width: fit-content; }
+  .tool span { display: grid; gap: var(--s2); }
+  .bar { grid-template-columns: auto 1fr; align-items: center; }
+  .bar u { justify-self: end; width: 3.5rem; height: 0.6rem; border-radius: 99px; background: rgb(44 221 203 / 0.3); }
+  .big { grid-template-columns: 1fr auto; align-items: end; }
+  .big b { color: var(--text-soft); }
+  .digits { display: flex; gap: 0.35rem; }
+  .digits s { width: 2.1rem; height: 3.2rem; border-radius: 0.25rem; background: rgb(44 221 203 / 0.14); box-shadow: inset 0 0 0 1px var(--line); }
+  .field u { height: 2.6rem; border-radius: 0.25rem 0.75rem 0.25rem 0.75rem; box-shadow: inset 0 0 0 1px var(--line-strong); background: rgb(44 221 203 / 0.08); }
+  .press { justify-self: start; padding: 0.55rem 1.4rem; border-radius: 99px; background: var(--turquoise); color: var(--black); }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) { .tool { margin-top: 0; } .seq__hold { gap: var(--s4); } }
+</style>

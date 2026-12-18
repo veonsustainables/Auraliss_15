@@ -1,0 +1,26 @@
+---
+/** Agents: a field of restless readings falls quiet, and the one that matters is left standing. */
+import '../../styles/sequences.css';
+import { agents } from '../../data/sequences';
+import { dice } from '../../lib/dice';
+const { title, here, note } = agents.signal, random = dice(53), N = 72, ONE = 49;
+const bars = Array.from({ length: N }, (_, i) => (i === ONE ? 1 : 0.12 + random() * 0.62));
+---
+
+<section class="band signal" data-scene="still" data-air='{"auraX":0.35}' data-seq="signal">
+  <h2 data-reveal>{title}</h2>
+  <div class="field" role="img" aria-label={`${title}. ${note}`}>
+    {bars.map((h, i) => <i data-one={i === ONE ? '' : undefined} data-h={h.toFixed(2)} style={`--h:${i === ONE ? 1 : (0.05 + h * 0.05).toFixed(3)}`}></i>)}
+    <p class="here" style={`left:${((ONE + 0.5) / N) * 100}%`}>{here}</p>
+  </div>
+  <p class="seq__note" data-rise>{note}</p>
+</section>
+
+<style>
+  .signal { min-height: 100svh; align-content: center; }
+  .field { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: center; height: min(44svh, 26rem); margin-top: var(--s4); }
+  i { justify-self: center; width: max(2px, 22%); height: 100%; border-radius: 9px; background: var(--line-strong); transform: scaleY(var(--h)); }
+  i[data-one] { background: var(--turquoise); box-shadow: 0 0 2.5rem rgb(44 221 203 / 0.5); }
+  .here { position: absolute; bottom: calc(100% + 0.6rem); translate: -50%; color: var(--turquoise); font-weight: var(--weight-strong); }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) { .signal { min-height: 0; } .field { height: 30svh; } i:nth-child(3n):not([data-one]) { display: none; } .here { left: 66% !important; } }
+</style>

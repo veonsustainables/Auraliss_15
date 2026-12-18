@@ -1,5 +1,5 @@
 /**
- * Photographs every robot, machine and agent on a transparent ground, into public/stills/.
+ * Photographs every character, machine and agent on a transparent ground, into public/stills/.
  * Visitors without WebGL, and visitors who prefer reduced motion, see these pictures instead of the stage.
  *
  *   npm run dev -- --port 4331        in one terminal
@@ -12,8 +12,8 @@ const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright').catch(
 const address = process.env.SITE ?? 'http://localhost:4331', only = process.argv[2];
 
 const shots = {
-  zyren: { ask: { yaw: -22, look: 'ahead', open: 0.18 }, box: [760, 980] },
-  ayam: { ask: { yaw: -38, look: 'ahead' }, box: [1000, 820] },
+  zyren: { ask: { yaw: -14, look: 'ahead', open: 0.5 }, box: [1300, 1000] },
+  ayam: { ask: { yaw: -22, look: 'ahead' }, box: [1000, 980] },
   motor: { ask: { yaw: -28 }, box: [1300, 760] },
   twin: { ask: { yaw: -28, scan: 1, split: 0 }, box: [1300, 760] },
   cell: { ask: { yaw: 14, step: 3 }, box: [1500, 900] },

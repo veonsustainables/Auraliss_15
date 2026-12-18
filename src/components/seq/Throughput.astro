@@ -1,0 +1,31 @@
+---
+/** Services: a nervous line calms down and climbs. Drawn by the scroll, labelled as an illustration. */
+import '../../styles/sequences.css';
+import { services } from '../../data/sequences';
+import { dice } from '../../lib/dice';
+const l = services.line, random = dice(19), N = 64, turn = 30;
+const points = Array.from({ length: N + 1 }, (_, i) => { const t = Math.max(0, Math.min(1, (i - turn) / 14)), e = t * t * (3 - 2 * t); return [(i / N) * 1000, 250 - e * 130 + (random() - 0.5) * (1 - e * 0.9) * (i % 4 === 0 ? 190 : 80)]; });
+const d = points.map(([x, y], i) => { if (!i) return `M${x} ${y!.toFixed(1)}`; const [px, py] = points[i - 1]!, m = (px! + x!) / 2; return `C${m.toFixed(1)} ${py!.toFixed(1)} ${m.toFixed(1)} ${y!.toFixed(1)} ${x!.toFixed(1)} ${y!.toFixed(1)}`; }).join('');
+---
+
+<section class="band line" data-ground="light" data-scene="day" data-seq="throughput">
+  <h2 data-reveal>{l.title}</h2>
+  <div class="chart">
+    <svg class="plot" viewBox="0 0 1000 360" preserveAspectRatio="none" role="img" aria-label={`${l.title}. ${l.note}`}>
+      <path class="trace trace--soft" data-base d="M0 350H1000"></path>
+      <path class="trace trace--soft" data-mark d={`M${(turn / N) * 1000} 350V20`}></path>
+      <path class="trace trace--strong" data-line d={d}></path>
+    </svg>
+    <i class="head" aria-hidden="true"></i>
+    <p class="tag" style="left:0">{l.before}</p><p class="tag" style={`left:${(turn / N) * 100}%`}>{l.after}</p>
+  </div>
+  <p class="seq__note" data-rise>{l.note}</p>
+</section>
+
+<style>
+  .chart { position: relative; padding-bottom: var(--s5); }
+  svg.plot { height: min(46svh, 26rem); }
+  .head { position: absolute; left: 0; top: 0; width: 0.9rem; height: 0.9rem; margin: -0.45rem; border-radius: 50%; background: var(--turquoise); box-shadow: 0 0 0 1.5px var(--black); opacity: 0; }
+  .tag { position: absolute; bottom: 0; padding-left: var(--s2); font-size: var(--size-small); color: var(--text-soft); white-space: nowrap; }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) { svg.plot { height: 30svh; } }
+</style>

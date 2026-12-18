@@ -2,6 +2,7 @@
 import { link } from '../../lib/link';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Rail from '../../components/seq/Rail.astro';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -9,7 +10,7 @@ export async function getStaticPaths() {
 }
 interface Props { post: CollectionEntry<'blog'>; next: CollectionEntry<'blog'> }
 const { post, next } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(post.data.date);
 ---
 
@@ -20,6 +21,7 @@ const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UT
       <h1 class="huge" data-reveal>{post.data.title}</h1>
       <p data-rise="0.4"><time datetime={post.data.date.toISOString().slice(0, 10)}>{date}</time>{post.data.placeholder && ', placeholder post'}</p>
     </header>
+    <Rail headings={headings} />
     <div class="prose" data-rise="0.5"><Content /></div>
   </article>
 
@@ -33,6 +35,8 @@ const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UT
   article { padding: calc(var(--header-h) + var(--s7)) var(--gutter) var(--s8); display: grid; gap: var(--s7); }
   header { display: grid; gap: var(--s4); color: var(--text-soft); }
   h1 { color: var(--text); max-width: 13ch; }
+  /* The list of contents shares the row of the text, so nothing moves. */
+  article > :global(.rail), .prose { grid-column: 1; grid-row: 2; }
   .prose { width: min(100%, 40rem); margin-left: auto; margin-right: max(0px, 12vw); display: grid; gap: var(--s4); font-size: var(--size-lead); line-height: 1.65; }
   .prose :global(h2) { font-size: var(--size-title); margin-top: var(--s5); }
   .next { display: grid; gap: var(--s5); }

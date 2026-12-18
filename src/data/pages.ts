@@ -32,7 +32,7 @@ export const pages = define({
   products: {
     title: 'Products',
     headline: 'Two minds on your floor',
-    summary: 'Two robots, made to work as a pair. One is built for the machines, the other for the overview.',
+    summary: 'Made to work as a pair. One is built for the machines, the other for the overview.',
   },
   ayam: {
     title: 'Ayam',

@@ -10,13 +10,13 @@ Thumbs.db
 __pycache__/
 
 # Your own pictures and brief documents: kept on this computer, not in the public repository.
-characters/
+/characters/
 Gemini_Generated_Image*.png
 AURALISS_Claude_Code_Prompt*.md
 
 # Local tool settings and copied skills.
 .claude/
-references/
+/references/
 
 # Screenshots for comparing versions. They are large, and qa/shoot.mjs makes them again from the tag v2-frozen.
 qa/**/*.jpg

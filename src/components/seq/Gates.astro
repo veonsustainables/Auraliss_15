@@ -1,0 +1,45 @@
+---
+/** Zyren: a recommendation travels through four gates. The last one opens only at the very end. */
+import '../../styles/sequences.css';
+import { zyren } from '../../data/sequences';
+const { title, text, items } = zyren.gates;
+---
+
+<section class="seq gates" data-scene="dusk" data-air='{"auraX":0.3,"floor":0}' data-seq="gates">
+  <div class="seq__hold">
+    <div class="head"><h2>{title}</h2><p class="lead">{text}</p></div>
+    <div class="way">
+      <i class="path" aria-hidden="true"></i>
+      <ol>{items.map((g) => <li data-open><span class="gate" aria-hidden="true"><b></b><b></b></span><em>{g}</em></li>)}</ol>
+      <i class="parcel" aria-hidden="true"></i>
+    </div>
+  </div>
+</section>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s4); }
+  .way { --run: 1; position: relative; margin-top: var(--s5); }
+  .path { position: absolute; left: 0; right: 0; top: 6.5rem; height: 1.5px; background: linear-gradient(90deg, var(--turquoise) calc(var(--run) * 100%), var(--line-strong) calc(var(--run) * 100%)); }
+  ol { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  li { display: grid; justify-items: center; gap: var(--s4); text-align: center; }
+  .gate { position: relative; display: block; width: 4.5rem; height: 13rem; border: solid var(--line-strong); border-width: 1.5px 1.5px 0; border-radius: 0.25rem 1.5rem 0 0; transition: border-color var(--t-ui), box-shadow var(--t-ui); }
+  .gate b { --shut: 0; position: absolute; left: 0; right: 0; height: 50%; background: linear-gradient(90deg, rgb(44 221 203 / 0.24), rgb(44 221 203 / 0.1)); box-shadow: inset 0 0 0 1px var(--line-strong); transform: scaleY(0.12); }
+  .gate b:first-child { top: 0; transform-origin: top; border-radius: 0 1.4rem 0 0; }
+  .gate b:last-child { bottom: 0; transform-origin: bottom; }
+  li[data-open] .gate { border-color: var(--turquoise); box-shadow: 0 0 3rem rgb(44 221 203 / 0.14); }
+  em { font-style: normal; font-size: var(--size-lead); color: var(--text-soft); transition: color var(--t-ui); }
+  li[data-open] em { color: var(--white); }
+  li:last-child em { font-weight: var(--weight-strong); }
+  .parcel { position: absolute; left: 0; top: 6.5rem; width: 1.5rem; height: 1.5rem; margin: -0.72rem; border-radius: 0.1rem 0.5rem 0.1rem 0.5rem; background: var(--white); box-shadow: 0 0 2rem 0.4rem var(--turquoise); opacity: 0; }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) {
+    .way { margin-top: 0; }
+    .path { left: 3.6rem; right: auto; top: 0; bottom: 0; width: 1.5px; height: auto; background: linear-gradient(var(--turquoise) calc(var(--run) * 100%), var(--line-strong) calc(var(--run) * 100%)); }
+    ol { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+    li { grid-template-columns: 7.2rem 1fr; justify-items: start; align-items: center; text-align: left; }
+    .gate { width: 7.2rem; height: 3.4rem; border-width: 1.5px 0 1.5px; border-radius: 0; }
+    .gate b { top: 0; bottom: 0; height: auto; width: 50%; transform: scaleX(0.12); }
+    .gate b:first-child { right: auto; transform-origin: left; border-radius: 0; }
+    .gate b:last-child { left: auto; transform-origin: right; }
+    .parcel { left: 3.6rem; top: 0; }
+  }
+</style>

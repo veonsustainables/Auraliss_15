@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Closing from '../components/Closing.astro';
+import Helix from '../components/seq/Helix.astro';
+import Years from '../components/seq/Years.astro';
 import { pages } from '../data/pages';
 import { researchNotes as notes, researchTopics } from '../data/research';
 ---
@@ -23,6 +25,9 @@ import { researchNotes as notes, researchTopics } from '../data/research';
     <h2 class="title" data-reveal>{notes.papersTitle}</h2>
     <p class="lead" data-rise>{notes.papers}</p>
   </section>
+
+  <Helix />
+  <Years />
 
   <Closing {...notes.call} href='/contact' />
 </Base>

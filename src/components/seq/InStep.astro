@@ -1,0 +1,35 @@
+---
+/** Digital Twin: the copy trails behind its machine, then finds the same beat. */
+import '../../styles/sequences.css';
+import { twin } from '../../data/sequences';
+const s = twin.step;
+/** The beat of the machine. src/motion/sequences/work.ts has the same formula. */
+const beat = (x: number) => { const t = (x % 125) / 125; return 110 - 78 * Math.exp(-(((t - 0.3) / 0.055) ** 2)) + 34 * Math.exp(-(((t - 0.42) / 0.05) ** 2)) - 20 * Math.exp(-(((t - 0.68) / 0.09) ** 2)); };
+const d = Array.from({ length: 251 }, (_, i) => `${i ? 'L' : 'M'}${i * 4} ${beat(i * 4).toFixed(1)}`).join('');
+---
+
+<section class="seq instep" data-scene="silk" data-air='{"power":0.22,"silk":0.5}' data-seq="inStep">
+  <div class="seq__hold">
+    <div class="head"><h2>{s.title}</h2><p class="lead">{s.text}</p></div>
+    <div class="scope">
+      <svg viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true"><path class="trace real" d={d}></path><path class="trace copy" d={d}></path></svg>
+      <ul><li class="a">{s.real}</li><li class="b">{s.copy}</li></ul>
+      <i class="lock" aria-hidden="true"></i>
+    </div>
+    <p class="seq__note">{s.note}</p>
+  </div>
+</section>
+
+<style>
+  .instep { height: 210svh; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s4); }
+  .scope { position: relative; padding: var(--s5) 0 var(--s4); }
+  svg { width: 100%; height: min(38svh, 24rem); overflow: visible; }
+  .real { stroke: var(--white); stroke-width: 2; }
+  .copy { stroke: var(--turquoise); stroke-width: 2; }
+  ul { display: flex; gap: var(--s5); margin-top: var(--s4); font-size: var(--size-small); }
+  li::before { content: ''; display: inline-block; width: 1.6rem; height: 2px; margin-right: 0.7rem; vertical-align: 0.28em; background: var(--white); }
+  .b::before { background: var(--turquoise); }
+  .lock { position: absolute; inset: 0 calc(var(--gutter) * -1); background: linear-gradient(90deg, transparent, rgb(44 221 203 / 0.13), transparent); opacity: 0; pointer-events: none; }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) { .instep { height: 160svh; } svg { height: 24svh; } }
+</style>

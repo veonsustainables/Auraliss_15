@@ -1,0 +1,26 @@
+---
+/** Home: the name, as wide as the page. It stretches with the speed of the scroll, settles, and starts up line by line. */
+import '../../styles/sequences.css';
+import { home } from '../../data/sequences';
+import { site } from '../../data/site';
+---
+
+<section class="band wordmark" data-scene="dusk" data-air='{"auraX":0.1}' data-seq="wordmark">
+  <p class="name" aria-hidden="true">{[...site.name].map((c) => <span>{c}</span>)}</p>
+  <ul>
+    {home.wordmark.map((l) => <li><span class="what">{l.what}</span><span class="dots" aria-hidden="true"></span><span class="state">{l.state}</span></li>)}
+  </ul>
+</section>
+
+<style>
+  .wordmark { min-height: 110svh; align-content: center; overflow-x: clip; }
+  .name { max-width: none; display: flex; justify-content: space-between; font-size: 17.4vw; line-height: 0.8; font-weight: var(--weight-display); font-variation-settings: 'SHRP' 100; margin: 0 -0.04em; }
+  .name span { display: block; transform-origin: 50% 80%; will-change: transform; }
+  ul { width: min(100%, 34rem); justify-self: end; display: grid; gap: var(--s2); font-size: var(--size-lead); font-variant-numeric: tabular-nums; }
+  li { display: flex; align-items: baseline; gap: var(--s3); min-height: 1.6em; }
+  .what { white-space: nowrap; }
+  .what::before { content: ''; display: inline-block; width: 0.42em; height: 0.42em; margin-right: 0.7em; border: solid var(--turquoise); border-width: 1.5px 1.5px 0 0; rotate: 45deg; translate: 0 -0.12em; }
+  .dots { flex: 1; height: 1px; background: repeating-linear-gradient(90deg, var(--line-strong) 0 2px, transparent 2px 8px); transform-origin: left; }
+  .state { color: var(--turquoise); white-space: nowrap; }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) { .wordmark { min-height: 80svh; } }
+</style>

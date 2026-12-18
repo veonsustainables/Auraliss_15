@@ -14,13 +14,13 @@ const f = contact.fields;
       <p class="summary" data-rise="0.3">{pages.contact.summary}</p>
       <!-- They watch the field you are filling in, and answer when you send. -->
       <div class="pair">
-        <Mark actor="zyren" class="zyren" enter="descend" ask={{ yaw: 26 }} describe />
+        <Mark actor="zyren" class="zyren" enter="descend" ask={{ yaw: 26, open: 0 }} describe />
         <Mark actor="ayam" class="ayam" ask={{ yaw: 44, sit: 1, ears: 0.8 }} describe />
       </div>
     </div>
 
     <div class="desk">
-      <form class="card" novalidate data-rise="0.35" data-contact-form data-done={contact.done} data-fix={contact.fix}>
+      <form class="card" novalidate data-rise="0.35" data-seq="boot" data-contact-form data-done={contact.done} data-fix={contact.fix}>
         <p class="notice">{contact.notice}</p>
         <p class="result" role="status" tabindex="-1" data-result></p>
         <div class="field" data-field>

@@ -3,6 +3,8 @@ import { link } from '../../lib/link';
 import Base from '../../layouts/Base.astro';
 import Closing from '../../components/Closing.astro';
 import Mark from '../../components/Mark.astro';
+import Layers from '../../components/seq/Layers.astro';
+import Throughput from '../../components/seq/Throughput.astro';
 import { pages } from '../../data/pages';
 import { services } from '../../data/services';
 const rows = [services.automation, services.twin];
@@ -33,12 +35,16 @@ const rows = [services.automation, services.twin];
     </section>
   ))}
 
+  <Layers />
+
   <section class="section first" data-scene="still">
     <h2 class="title" data-reveal>{services.firstTitle}</h2>
     <dl class="rows" data-rise="children">
       {services.first.map((row) => <div><dt>{row.when}</dt><dd>Start with <a href={link(row.href)}>{row.start}</a></dd></div>)}
     </dl>
   </section>
+
+  <Throughput />
 
   <Closing {...services.call} href='/contact' />
 </Base>

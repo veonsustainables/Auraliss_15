@@ -1,0 +1,38 @@
+---
+/** Blog: the notes lie on one pile and open like a hand of cards. */
+import '../../styles/sequences.css';
+import { link } from '../../lib/link';
+import { blog } from '../../data/sequences';
+import type { CollectionEntry } from 'astro:content';
+interface Props { posts: CollectionEntry<'blog'>[] }
+const { posts } = Astro.props, cards = [null, ...posts.slice(0, 3), null], middle = (cards.length - 1) / 2;
+---
+
+<section class="seq deck" data-scene="silk" data-air='{"auraX":0,"power":0.3}' data-seq="deck">
+  <div class="seq__hold">
+    <h2>{blog.deck.title}</h2>
+    <ul>
+      {cards.map((p, i) => (
+        <li style={`--i:${i - middle}`} class:list={[{ spare: !p }]}>
+          {p ? <a href={link(`/blog/${p.id}`)}><i class="mark" aria-hidden="true"></i><h3>{p.data.title}</h3><p>{p.data.summary}</p></a> : <div aria-hidden="true"><i class="mark"></i><p>{blog.deck.spare}</p></div>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .deck { height: 200svh; overflow-x: clip; }
+  .seq__hold { justify-items: center; gap: var(--s4); }
+  h2 { justify-self: start; }
+  ul { --w: min(16rem, 21vw, 36svh); position: relative; width: var(--w); height: calc(var(--w) * 1.5); margin: var(--s5) 0 var(--s6); }
+  li { position: absolute; inset: 0; transform-origin: 50% 235%; transform: rotate(calc(var(--i) * 14deg)); }
+  li > * { display: grid; align-content: space-between; height: 100%; padding: 1.4rem; border-radius: 0.25rem 1.5rem 0.25rem 1.5rem; background: rgb(3 15 14 / 0.95); box-shadow: inset 0 0 0 1px var(--line-strong), 0 1.5rem 3rem rgb(0 0 0 / 0.45); transition: box-shadow var(--t-ui), translate var(--t-ui) var(--ease-settle); }
+  li a:is(:hover, :focus-visible) { translate: 0 -1.4rem; box-shadow: inset 0 0 0 1.5px var(--turquoise), 0 2rem 4rem rgb(44 221 203 / 0.16); }
+  li:is(:hover, :focus-within) { z-index: 1; }
+  .mark { width: 1.8rem; height: 1.8rem; border-radius: 0.1rem 0.6rem 0.1rem 0.6rem; background: var(--turquoise); }
+  h3 { font-size: clamp(1.2rem, 1.5vw, 1.9rem); line-height: 1.12; }
+  li p { font-size: var(--size-small); line-height: 1.4; color: var(--text-soft); }
+  .spare .mark { background: none; box-shadow: inset 0 0 0 1px var(--line-strong); }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) { .deck { height: 170svh; } ul { --w: min(50vw, 34svh); } li { transform: rotate(calc(var(--i) * 9deg)); transform-origin: 50% 230%; } li > * { padding: 1rem; } .spare { visibility: hidden; } h3 { font-size: 1.15rem; } }
+</style>

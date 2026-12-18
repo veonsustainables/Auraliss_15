@@ -10,11 +10,11 @@ export interface Direction {
   yaw?: number;
   /** Metres from the middle of the mark. */
   x?: number; y?: number; z?: number;
-  /** A selector, or "cursor", "other" (the other robot) or "ahead". */
+  /** A selector, or "cursor", "other" (the other character) or "ahead". */
   look?: string;
   /** Brings the actor closer. 1 is the size of the mark. The face stays in the middle of the mark. */
   zoom?: number;
-  /** Robots. */
+  /** Characters. */
   open?: number; pitch?: number; sit?: number; crouch?: number; tilt?: number; ears?: number; light?: number; pace?: number;
   /** Machines and agents: how far apart, how far built, which step, how fast. */
   apart?: number;
@@ -40,7 +40,7 @@ export const takeCue = (who: ActorName) => { const i = cues.findIndex((c) => c.w
 export const mood = { dark: 0 };
 
 let watched: Element | null = null;
-/** The robots look at this element before anything else. Used by the contact form. */
+/** The characters look at this element before anything else. Used by the contact form. */
 export const watch = (el: Element | null) => { watched = el; };
 export const watching = () => watched;
 

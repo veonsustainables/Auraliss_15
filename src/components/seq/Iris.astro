@@ -1,0 +1,22 @@
+---
+/** Home: the full-screen scene opens through a round shutter. It covers nothing once it is open, and is not there without motion. */
+import '../../styles/sequences.css';
+---
+
+<div class="iris" data-seq="iris" aria-hidden="true">
+  <div class="shutter"></div>
+  <div class="finder"><i></i><i></i><i></i><i></i><span data-time>00:00:00:00</span></div>
+</div>
+
+<style>
+  .iris { position: absolute; inset: 0 0 auto; height: 120svh; z-index: 2; overflow: clip; pointer-events: none; visibility: hidden; --y: 50svh; --r: 0px; }
+  .shutter { position: absolute; inset: 0; background: radial-gradient(circle at 50% var(--y), transparent calc(var(--r) - 1px), rgb(44 221 203 / 0.9) var(--r), rgb(44 221 203 / 0.12) calc(var(--r) + 3px), var(--black) calc(var(--r) + 3.2rem)); mask: linear-gradient(transparent, #000 16svh); }
+  .finder { position: absolute; left: 50%; top: var(--y); width: var(--box); height: calc(var(--box) * 0.62); translate: -50% -50%; opacity: var(--finder, 1); }
+  .finder i { position: absolute; width: 1.75rem; height: 1.75rem; border: solid var(--turquoise); border-width: 1.5px 0 0 1.5px; }
+  .finder i:nth-child(1) { left: 0; top: 0; }
+  .finder i:nth-child(2) { right: 0; top: 0; rotate: 90deg; }
+  .finder i:nth-child(3) { right: 0; bottom: 0; rotate: 180deg; }
+  .finder i:nth-child(4) { left: 0; bottom: 0; rotate: 270deg; }
+  .finder span { position: absolute; left: 50%; bottom: 0; translate: -50% 50%; padding: 0 var(--s3); font-size: var(--size-small); font-variant-numeric: tabular-nums; color: var(--turquoise-25); white-space: nowrap; }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) { .finder span { display: none; } }
+</style>

@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Closing from '../components/Closing.astro';
 import Mark from '../components/Mark.astro';
+import Sentence from '../components/seq/Sentence.astro';
+import Signal from '../components/seq/Signal.astro';
 import { pages } from '../data/pages';
 import { agents } from '../data/agents';
 const { kiln, murmur, workspace: w, together } = agents;
@@ -59,10 +61,14 @@ const line = points.map((v, i) => `${i ? 'L' : 'M'}${(i / (points.length - 1)) *
     <template data-for="tomorrow"><div class="answer"><p class="say">{w.tomorrow.answer}</p><ol class="ranked">{w.tomorrow.items.map(([what, why]) => <li><b>{what}</b><span>{why}</span></li>)}</ol></div></template>
   </section>
 
+  <Sentence />
+
   <section class="section together" data-ground="light" data-scene="day">
     <h2 class="title" data-reveal>{together.title}</h2>
     <ol data-rise="children">{together.steps.map((s) => <li><b>{s.who}</b> {s.text}</li>)}</ol>
   </section>
+
+  <Signal />
 
   <Closing {...agents.call} href='/contact' />
 </Base>

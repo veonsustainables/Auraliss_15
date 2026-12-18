@@ -1,0 +1,53 @@
+---
+/** Zyren: a ring of three parts turns to each role and locks. */
+import '../../styles/sequences.css';
+import { zyren } from '../../data/sequences';
+const { title, items } = zyren.dial, R = 170;
+const point = (deg: number, r: number) => { const a = ((deg - 90) * Math.PI) / 180; return `${(200 + Math.cos(a) * r).toFixed(1)} ${(200 + Math.sin(a) * r).toFixed(1)}`; };
+const arc = (i: number) => `M${point(i * 120 - 54, R)}A${R} ${R} 0 0 1 ${point(i * 120 + 54, R)}`;
+---
+
+<section class="seq dial" data-scene="silk" data-air='{"auraX":0.4,"power":0.3}' data-seq="dial">
+  <div class="seq__hold">
+    <div class="words">
+      <h2>{title}</h2>
+      <ol>{items.map((r, i) => <li data-active={i === 2 ? '' : undefined}><h3>{r.name}</h3><p>{r.text}</p></li>)}</ol>
+    </div>
+    <div class="face" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <g class="wheel" style="transform: rotate(-240deg)">
+          {items.map((_, i) => <path class="segment" data-on={i === 2 ? '' : undefined} d={arc(i)}></path>)}
+          {Array.from({ length: 60 }, (_, i) => <path class="tick" d={`M${point(i * 6, i % 20 ? 144 : 138)}L${point(i * 6, 149)}`}></path>)}
+          {items.map((_, i) => <circle class="notch" cx={point(i * 120, 132).split(' ')[0]} cy={point(i * 120, 132).split(' ')[1]} r="3.5"></circle>)}
+        </g>
+        <path class="pin" d="M200 2L191 -16H209Z"></path>
+        <path class="bolt" d="M200 60V76"></path>
+      </svg>
+      <div class="centre">{items.map((r, i) => <span data-active={i === 2 ? '' : undefined}>{r.name}</span>)}</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dial { height: 280svh; }
+  .seq__hold { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; }
+  .words { display: grid; gap: var(--s5); }
+  ol { display: grid; gap: var(--s4); }
+  li { opacity: 0.35; transition: opacity var(--t-ui); }
+  li[data-active] { opacity: 1; }
+  h3 { font-size: var(--size-heading); margin-bottom: var(--s2); }
+  li p { color: var(--text-soft); }
+  .face { position: relative; justify-self: center; width: min(100%, 62svh, 36rem); aspect-ratio: 1; }
+  svg { overflow: visible; }
+  .wheel { transform-origin: 200px 200px; }
+  .segment { fill: none; stroke: rgb(202 247 242 / 0.2); stroke-width: 22; transition: stroke var(--t-ui); }
+  .segment[data-on] { stroke: var(--turquoise); }
+  .tick { stroke: var(--line-strong); stroke-width: 1; }
+  .notch { fill: var(--turquoise-50); }
+  .pin { fill: var(--white); }
+  .bolt { stroke: var(--white); stroke-width: 5; stroke-linecap: round; }
+  .centre { position: absolute; inset: 0; display: grid; place-items: center; }
+  .centre span { grid-area: 1 / 1; font-size: var(--size-title); font-weight: var(--weight-display); letter-spacing: -0.03em; opacity: 0; transition: opacity var(--t-ui), transform var(--t-ui) var(--ease-settle); transform: scale(0.92); }
+  .centre span[data-active] { opacity: 1; transform: none; }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) { .dial { height: 220svh; } .seq__hold { grid-template-columns: minmax(0, 1fr); } .face { order: -1; width: min(70vw, 36svh); margin-top: var(--s4); } ol { grid-template-areas: 'one'; } li { grid-area: one; opacity: 0; } .words { gap: var(--s4); } :global(html[data-motion='reduce']) ol { grid-template-areas: none; } :global(html[data-motion='reduce']) li { grid-area: auto; opacity: 1; } }
+</style>

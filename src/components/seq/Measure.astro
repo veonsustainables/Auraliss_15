@@ -1,0 +1,47 @@
+---
+/** Ayam: dimension lines grow around the closed machine, as on a technical drawing. */
+import '../../styles/sequences.css';
+import Mark from '../Mark.astro';
+import { ayam } from '../../data/sequences';
+const { title, text, labels, note } = ayam.measure;
+/** Ends of the dimension lines, in hundredths of a metre. The motor stands in the same box: 250 wide, 122 high. */
+const lines = [
+  { at: [24, 138, 221, 138], lead: ['M24 84V143', 'M221 104V143'] },
+  { at: [247, 14, 247, 121], lead: ['M168 14H252', 'M196 121H252'] },
+  { at: [10, 54, 10, 72], lead: ['M30 54H5', 'M30 72H5'] },
+];
+---
+
+<section class="band measure" data-scene="hall" data-air='{"auraX":0.25,"beams":0.6}' data-seq="measure">
+  <div class="words"><h2 data-reveal>{title}</h2><p class="lead" data-rise>{text}</p><p class="seq__note" data-rise>{note}</p></div>
+  <div class="bench">
+    <Mark actor="motor" class="machine" ask={{ yaw: -4, apart: 0, speed: 0.35 }} />
+    <svg viewBox="0 0 250 122" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      {lines.map((l) => {
+        const [a, b, c, d] = l.at as [number, number, number, number], flat = b === d;
+        return (
+          <g data-dimension>
+            {l.lead.map((d) => <path class="trace trace--soft lead-line" d={d}></path>)}
+            <path class="trace half" d={`M${(a + c) / 2} ${(b + d) / 2}L${a} ${b}`}></path>
+            <path class="trace half" d={`M${(a + c) / 2} ${(b + d) / 2}L${c} ${d}`}></path>
+            <path class="tip" d={flat ? `M${a} ${b}l5 -1.7v3.4z` : `M${a} ${b}l-1.7 5h3.4z`}></path>
+            <path class="tip" d={flat ? `M${c} ${d}l-5 -1.7v3.4z` : `M${c} ${d}l-1.7 -5h3.4z`}></path>
+          </g>
+        );
+      })}
+    </svg>
+    {labels.map((l, i) => <p class={`label label--${i}`}>{l}</p>)}
+  </div>
+</section>
+
+<style>
+  .measure { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.5fr); align-items: center; min-height: 110svh; }
+  .words { display: grid; gap: var(--s4); }
+  .bench { position: relative; aspect-ratio: 250 / 122; margin: var(--s5) var(--s5) 13%; }
+  .machine, svg { position: absolute !important; inset: 0; width: 100%; height: 100%; }
+  svg { overflow: visible; }
+  .tip { fill: var(--turquoise); }
+  .label { position: absolute; padding: 0 0.5em; background: rgb(0 0 0 / 0.8); color: var(--turquoise-25); font-size: var(--size-small); line-height: 1.5; translate: -50% -50%; }
+  .label--0 { left: 49%; top: 113.1%; } .label--1 { left: 102%; top: 55%; padding: 0.4em 0; writing-mode: vertical-rl; } .label--2 { left: 4%; top: 38%; }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) { .measure { grid-template-columns: minmax(0, 1fr); min-height: 0; } .bench { margin: var(--s4) var(--s3) 16%; } }
+</style>

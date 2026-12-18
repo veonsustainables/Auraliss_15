@@ -1,15 +1,16 @@
 /**
- * Puts a robot or a machine on the page.
+ * Puts a character or a machine on the page.
  * A "mark" is an empty box in the layout (src/components/Mark.astro). The actor stands in that box and belongs to it:
  * it scrolls with the page like everything else and keeps its distance from the text. It only changes mark while neither is in view.
  */
 import { Object3D, PlaneGeometry, Mesh, ShaderMaterial, Vector3 } from 'three';
-import { directionOf, takeCue, watching, type ActorName, type Direction } from './score';
-import { clamp, mix, smooth, Spring } from './robots/motion';
+import { directionOf, takeCue, type ActorName, type Direction } from './score';
+import type { Weather } from './weather';
+import { mix, smooth, Spring } from './robots/motion';
 import type { Surroundings } from './robots/materials';
 
 export interface MarkData { el: HTMLElement; section: Element; ask: Direction; enter: string }
-export interface View { W: number; H: number; dt: number; time: number; pointer: { x: number; y: number; on: number }; actors: Map<ActorName, Actor>; quick: boolean; /** The phone layout, with words under the picture. */ narrow: boolean }
+export interface View { W: number; H: number; dt: number; time: number; pointer: { x: number; y: number; on: number }; actors: Map<ActorName, Actor>; quick: boolean; /** The phone layout, with words under the picture. */ narrow: boolean; /** The light of the section, and how many pixels are drawn for each pixel of the page. */ air: Weather; ratio: number }
 
 export abstract class Actor {
   readonly root = new Object3D();
@@ -24,6 +25,8 @@ export abstract class Actor {
   /** Things that float may glide from one mark to the next while both are in view. The others wait until nobody sees them, and so does everyone on a phone, where words are in the way. */
   protected travels = false;
   private trip = { x: 0, floor: 0, scale: 1, t: 1 };
+  /** True on the way from one mark to the next. */
+  protected get flying() { return this.trip.t < 1; }
   private closer = new Spring(1, 2, 1);
   /** False for things that cast no shadow. */
   protected grounded = true;
@@ -33,6 +36,8 @@ export abstract class Actor {
 
   /** The width in metres that must fit on a narrow screen. Poses that are longer need more. */
   protected fit(_ask: Direction) { return this.width; }
+  /** True for those whose width changes a lot, like a bird with open wings. They are fitted on wide screens too. */
+  protected spreads = false;
   private room = new Spring(1, 1.6, 1);
   /** On phones the words are under the picture. A close-up fades out above them, at this height from the top. */
   limit = Infinity;
@@ -75,13 +80,15 @@ export abstract class Actor {
     this.shadow.visible = this.visible && this.grounded;
     if (!rect || !this.mark) return;
     const size = Number(this.mark.el.dataset.size ?? 1);
-    const { narrow } = view, need = narrow ? this.fit(this.ask) : this.width;
+    const { narrow } = view, need = narrow || this.spreads ? this.fit(this.ask) : this.width;
     if (!this.entered) this.room.set(need);
     const width = this.room.to(need, view.dt);
     this.scale = Math.min(rect.height / this.height, width ? rect.width / width : Infinity) * size;
     const zoom = this.closer.to(this.ask.zoom ?? 1, view.dt), whole = H / 2 - rect.bottom, middle = H / 2 - (rect.top + rect.height / 2);
     this.scale *= zoom;
     this.limit = narrow && zoom > 1.02 ? rect.bottom + H * 0.5 * (1 - smooth((zoom - 1) / 0.4)) : Infinity;
+    // A close-up is taller than its box. It ends with its own section, so it never hangs into the words of the next one.
+    if (!narrow && zoom > 1.02) this.limit = this.mark.section.getBoundingClientRect().bottom - H * 0.01;
     // Zoomed in, the face is held in the middle of the mark.
     this.floor = zoom > 1.001 ? mix(whole, middle - this.focus * this.scale, smooth((zoom - 1) / 0.5)) : whole;
     let x = rect.left + rect.width / 2 - W / 2 - this.focusX * this.scale * smooth((zoom - 1) / 0.5);
@@ -109,23 +116,6 @@ export abstract class Actor {
     for (const a of this.around) { a.uFloor.value = this.floor; a.uFade.value = fade; a.uUnit.value = this.scale; }
   }
 
-  /** Where to look, as angles from the actor's own front. */
-  gaze(ask: Direction, view: View, yaw: number): { x: number; y: number } {
-    const eyes = this.eyes(from), { W, H, pointer } = view;
-    let target: Vector3 | null = null;
-    const at = (el: Element | null | undefined) => { if (!el) return; const r = el.getBoundingClientRect(); target = to.set(r.left + r.width / 2 - W / 2, H / 2 - (r.top + r.height / 2), H * 0.28); };
-    const focus = watching(), look = ask.look ?? 'cursor';
-    if (focus) at(focus);
-    else if (look === 'other') { const other = view.actors.get(this.name === 'zyren' ? 'ayam' : 'zyren'); if (other?.visible) target = other.eyes(to); }
-    else if (look !== 'cursor' && look !== 'ahead') at(document.querySelector(look));
-    else if (look === 'cursor' && pointer.on > 0.05) target = to.set(pointer.x - W / 2, H / 2 - pointer.y, H * 0.55);
-    if (!target) return { x: 0, y: 0 };
-    const dx = target.x - eyes.x, dy = target.y - eyes.y, dz = target.z - eyes.z, side = dx * Math.cos(yaw) - dz * Math.sin(yaw), ahead = dx * Math.sin(yaw) + dz * Math.cos(yaw);
-    const turn = Math.atan2(side, ahead), lift = Math.atan2(dy, Math.hypot(side, ahead));
-    const weight = focus || look !== 'cursor' ? 1 : pointer.on * 0.85;
-    return { x: clamp(turn / 1.15, -1, 1) * weight, y: clamp(lift / 0.75, -1, 1) * weight };
-  }
-
   /** The part that moves inside the actor, and so the part that is turned over. */
   protected get turned(): Object3D { return this.root; }
 
@@ -141,7 +131,6 @@ export abstract class Actor {
     for (const a of this.around) a.uMirror.value = on ? 1 : 0;
   }
 }
-const from = new Vector3(), to = new Vector3();
 
 /** A soft contact shadow. On dark floors it dims the floor's glow, in daylight it grounds the actor. */
 function makeShadow() {

@@ -17,7 +17,7 @@ export interface Weather {
   silk: number;
   /** How thick the air is, and how many motes drift in it. */
   fog: number; motes: number;
-  /** Light on the robots and machines: from the front, and around the edge. */
+  /** Light on the characters and machines: from the front, and around the edge. */
   key: number; rim: number;
 }
 
@@ -25,7 +25,7 @@ const base: Weather = { auraX: 0.4, auraY: 0.25, auraR: 0.2, power: 0.3, eclipse
 const make = (changes: Partial<Weather>): Weather => ({ ...base, ...changes });
 
 export const weather = {
-  /** First light: the eclipse stands behind the robots. */
+  /** First light: the eclipse stands behind the characters. */
   dawn: make({ auraX: 0.4, auraY: 0.06, auraR: 0.29, power: 1, eclipse: 1, horizon: -0.3, floor: 1, fog: 0.75, motes: 0.8, key: 0.7, rim: 1.3 }),
   /** The same light, centred and wide. Closing scenes. */
   corona: make({ auraX: 0, auraY: 0.04, auraR: 0.4, power: 0.85, eclipse: 1, horizon: -0.36, floor: 0.9, fog: 0.7, motes: 0.7, key: 0.75, rim: 1.3 }),

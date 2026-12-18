@@ -2,6 +2,8 @@
 import { link } from '../../lib/link';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Deck from '../../components/seq/Deck.astro';
+import Topics from '../../components/seq/Topics.astro';
 import { pages } from '../../data/pages';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -33,6 +35,9 @@ const [latest, ...rest] = posts;
       ))}
     </ul>
   </section>
+
+  <Deck posts={posts} />
+  <Topics posts={posts} />
 </Base>
 
 <style>

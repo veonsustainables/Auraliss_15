@@ -10,7 +10,7 @@ const only = process.argv[2];
 mkdirSync('public/models', { recursive: true });
 await MeshoptEncoder.ready;
 
-for (const name of ['zyren', 'ayam', 'motor', 'arm']) {
+for (const name of ['motor', 'arm']) {
   if ((only && only !== name) || !existsSync(`scripts/models/${name}.mjs`)) continue;
   const t = Date.now(), parts = await (await import(`./${name}.mjs`)).default();
   const head = {}, chunks = [];

@@ -79,7 +79,7 @@ function startStage() {
   })();
   return starting;
 }
-/** Shows the stage for the current page. Resolves when the first screen's robots are ready. */
+/** Shows the stage for the current page. Resolves when the first screen's characters are ready. */
 function showStage() {
   root.classList.remove('stage-wait');
   if (!stage) return Promise.resolve();
@@ -158,12 +158,12 @@ async function build() {
   if (!stage) mood.dark = 1;
   const finish = loading ? runLoader() : null;
   if (loading) lockScroll(true);
-  const [extra] = await Promise.all([extras[name]?.(), document.fonts.ready]);
+  const [extra, sequences] = await Promise.all([extras[name]?.(), document.querySelector('[data-seq]') ? import('./sequences') : null, document.fonts.ready]);
   if (mine !== visit) return;
 
   const shown = stage ? showStage() : startStage().then(() => showStage());
   if (finish) {
-    // Never hold a visitor on the loader for long: the robots can join a moment later.
+    // Never hold a visitor on the loader for long: the characters can join a moment later.
     await Promise.race([shown, new Promise((r) => setTimeout(r, 4500))]);
     if (mine !== visit) return;
     const waited = await finish();
@@ -176,7 +176,8 @@ async function build() {
     const leave = extra?.default();
     scenes();
     reveal();
-    return () => leave?.();
+    const finish = sequences?.default();
+    return () => { finish?.(); leave?.(); };
   });
   onScreen.disconnect();
   document.querySelectorAll('.card, .frame').forEach((el) => onScreen.observe(el));

@@ -4,10 +4,10 @@ export const products = {
   ayam: { name: 'Ayam', role: 'AI Super Engineer', text: 'He comes when a machine sounds wrong. He walks over, gets low, and looks until he knows which part is asking for help.', href: '/products/ayam', label: 'Meet Ayam' },
   zyren: { name: 'Zyren', role: 'Super Admin', text: 'She sees every station at once. She keeps the plan in order, weighs what could be done, and tells you what she would choose.', href: '/products/zyren', label: 'Meet Zyren' },
   pairTitle: 'Same moment, two points of view',
-  /** Scrolling or pointing at a line makes both robots act it out. */
+  /** Scrolling or pointing at a line makes both characters act it out. */
   pair: [
-    { task: 'A machine makes a new noise', ayam: 'Ayam looks for the part that causes it.', zyren: 'Zyren checks what it would delay.', cue: { ayam: { crouch: 1, yaw: 35, look: 'ahead', ears: 1, sit: 0, act: 'perk' }, zyren: { open: 0.25, pitch: 10, look: 'other', zoom: 1 } } },
-    { task: 'An order changes', ayam: 'Ayam works out the new settings.', zyren: 'Zyren moves the plan around it.', cue: { ayam: { crouch: 0, sit: 1, yaw: 10, look: 'other', tilt: 10 }, zyren: { open: 1, pitch: 0, look: 'ahead', zoom: 0.8 } } },
+    { task: 'A machine makes a new noise', ayam: 'Ayam looks for the part that causes it.', zyren: 'Zyren checks what it would delay.', cue: { ayam: { crouch: 1, yaw: 35, look: 'ahead', ears: 1, sit: 0, act: 'perk' }, zyren: { open: 0.5, pitch: 10, look: 'other', zoom: 1 } } },
+    { task: 'An order changes', ayam: 'Ayam works out the new settings.', zyren: 'Zyren moves the plan around it.', cue: { ayam: { crouch: 0, sit: 1, yaw: 10, look: 'other', tilt: 10 }, zyren: { open: 1, pitch: 0, look: 'ahead', zoom: 0.82 } } },
     { task: 'Two repairs are due at once', ayam: 'Ayam says how long each one takes.', zyren: 'Zyren recommends which goes first.', cue: { ayam: { crouch: 0, sit: 0, yaw: -20, look: 'cursor', tilt: 0 }, zyren: { open: 0, pitch: 4, look: 'cursor', zoom: 1, act: 'nod' } } },
   ],
   call: { title: 'They work best as a pair', text: 'Tell us about your floor, and we will show you where each one helps.', label: 'Talk to us' },
@@ -15,8 +15,8 @@ export const products = {
 
 export const ayam = {
   steps: [
-    { title: 'He looks before he touches', text: 'One large lens takes in heat, wear and movement. The ears turn toward whatever the eye cannot see.', cue: { ayam: { zoom: 2.2, yaw: -30, look: 'cursor', ears: 1, sit: 0, crouch: 0, act: 'blink' } } },
-    { title: 'He gets down to the problem', text: 'Four legs go where wheels stop: over cables, between machines, close to the floor.', cue: { ayam: { zoom: 1, crouch: 1, yaw: -64, look: 'ahead', sit: 0, ears: 0.2 } } },
+    { title: 'He looks before he touches', text: 'Two sharp eyes take in heat, wear and movement. The ears turn toward whatever the eye cannot see.', cue: { ayam: { zoom: 1.9, yaw: -30, look: 'cursor', ears: 1, sit: 0, crouch: 0, act: 'blink' } } },
+    { title: 'He gets down to the problem', text: 'He goes where the fault is: over cables, between machines, close to the floor.', cue: { ayam: { zoom: 1, crouch: 1, yaw: -64, look: 'ahead', sit: 0, ears: 0.2 } } },
     { title: 'Then he sits and thinks', text: 'He compares what he found with every repair he has seen, and comes back with one answer and the reason for it.', cue: { ayam: { zoom: 1, crouch: 0, sit: 1, yaw: -22, look: 'cursor', tilt: -9, ears: 0.8 } } },
   ],
   openTitle: 'Show him a machine, and he opens it up',
@@ -43,9 +43,9 @@ export const ayam = {
 
 export const zyren = {
   steps: [
-    { title: 'Admin', text: 'Blades folded, everything in its place. She keeps the plan, the people and the machines in order, and notices when one of them drifts.', cue: { zyren: { open: 0, yaw: -22, pitch: 0, look: 'ahead', zoom: 1, light: 0.9 } } },
-    { title: 'Advisor', text: 'When something has to change, she opens up. Each option is held beside the others, with what it would cost and what it would save.', cue: { zyren: { open: 1, yaw: 0, pitch: -3, look: 'cursor', zoom: 0.82, light: 1.2 } } },
-    { title: 'Decision', text: 'Then she closes in on one of them, tells you why, and waits. Nothing moves until you say yes.', cue: { zyren: { open: 0.12, yaw: -8, pitch: 7, look: 'cursor', zoom: 1.75, light: 1.7, act: 'nod' } } },
+    { title: 'Admin', text: 'Wings folded, everything in its place. She keeps the plan, the people and the machines in order, and notices when one of them drifts.', cue: { zyren: { open: 0, yaw: -22, pitch: 0, x: 0, look: 'ahead', zoom: 1, light: 0.9 } } },
+    { title: 'Advisor', text: 'When something has to change, she opens up. Each option is held beside the others, with what it would cost and what it would save.', cue: { zyren: { open: 1, yaw: 0, pitch: -3, look: 'cursor', zoom: 0.7, x: -0.17, light: 1.2 } } },
+    { title: 'Decision', text: 'Then she closes in on one of them, tells you why, and waits. Nothing moves until you say yes.', cue: { zyren: { open: 0, x: -0.14, yaw: -8, pitch: 7, look: 'cursor', zoom: 1.42, light: 1.7, act: 'nod' } } },
   ],
   dayTitle: 'What she keeps an eye on',
   day: [

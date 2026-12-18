@@ -1,6 +1,6 @@
 /**
  * Scenes with steps. The picture stays in view while the text scrolls past at its normal speed.
- * Each step says what the robots and machines should do: <li data-cue='{"zyren":{"open":1}}'>.
+ * Each step says what the characters and machines should do: <li data-cue='{"zyren":{"open":1}}'>.
  * The step in the middle of the screen is the one that counts, in both directions.
  */
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -9,7 +9,7 @@ import { phone } from './tokens';
 
 type Cues = Partial<Record<ActorName, Direction & { act?: string }>>;
 
-/** Phones: the words sit under the picture. They fade as they rise toward it, so they never cross a robot. */
+/** Phones: the words sit under the picture. They fade as they rise toward it, so they never cross a character. */
 const small = matchMedia(phone);
 function fade(steps: HTMLElement[], hold: Element | null | undefined) {
   const marks = hold ? [...hold.children] : [], start = hold?.getBoundingClientRect().top ?? 0, feet = Math.max(0, ...marks.map((m) => m.getBoundingClientRect().bottom)) - start;
