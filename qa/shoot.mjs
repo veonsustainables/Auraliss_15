@@ -3,6 +3,7 @@
  *
  *   node qa/shoot.mjs before dist            all pages, all widths, into qa/before
  *   node qa/shoot.mjs after dist 1440 /      one width, one page
+ *   LAYOUT=1 node qa/shoot.mjs after dist    only the reduced-motion pictures and the layout, in a minute
  *
  * Writes <out>/<width>/<page>/NN-section.jpg, a reduced-motion picture of the whole page in <out>/reduced, and the layout
  * of every piece of text in <out>/layout/<width>.json (wording, place in its section, size, font, colour).
@@ -89,6 +90,12 @@ async function photograph(size, path) {
     await page.waitForTimeout(900);
     await shot(page, join(folder, '00-loader.jpg'));
   } else await page.goto(origin + path);
+  // Since v2.1 the loader asks how to enter.
+  if (path === '/') {
+    await page.waitForFunction(() => !document.documentElement.classList.contains('loading') || document.querySelector('[data-enter]:not([hidden])'), null, { timeout: 30000 });
+    const muted = page.locator('[data-enter-with="muted"]');
+    if (await muted.isVisible().catch(() => false)) { await page.waitForTimeout(900); await shot(page, join(folder, '00-loader-choice.jpg')); await muted.click(); }
+  }
   await page.waitForFunction(() => document.documentElement.classList.contains('stage-on') && !document.documentElement.classList.contains('loading'), null, { timeout: 30000 });
   await page.waitForTimeout(4200);
   const list = await page.evaluate(stops);
@@ -129,6 +136,7 @@ async function still(size, path) {
 await Promise.all(SIZES.map(async (size) => {
   for (const path of wanted) {
     await still(size, path);
+    if (process.env.LAYOUT) continue;
     const n = await photograph(size, path).catch((error) => { problems.push(`${size[0]} ${path} ${error.message.split('\n')[0]}`); return 0; });
     console.log(`${size[0]} ${path} ${n} pictures`);
   }

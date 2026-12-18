@@ -1,0 +1,51 @@
+---
+/**
+ * Sound on and off, in the same place on every page. The bars follow the sound, and lie flat when it is off.
+ * It is fixed to the screen at the spot its slot has in the header. src/audio/sound.ts runs it.
+ * Files placed in public/audio are picked up here when the site is built.
+ */
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { link } from '../lib/link';
+
+const folder = join(process.cwd(), 'public', 'audio');
+const stems = existsSync(folder) ? readdirSync(folder).filter((f) => /\.(mp3|m4a|ogg|wav|webm)$/i.test(f)).sort().map((f) => link(`/audio/${encodeURIComponent(f)}`)) : [];
+---
+
+<div class="slot" data-sound-slot>
+  <button class="sound" type="button" aria-label="Sound" aria-pressed="false" data-sound data-stems={JSON.stringify(stems)}>
+    <i></i><i></i><i></i><i></i><i></i>
+  </button>
+</div>
+
+<style>
+  .slot { flex: none; width: 2.75rem; height: 2.75rem; margin-left: auto; }
+  .sound {
+    position: fixed;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: background-color var(--t-react), box-shadow var(--t-ui);
+  }
+  .sound[hidden] { display: none; }
+  .sound:hover { background: rgb(44 221 203 / 0.14); }
+  i { width: 2px; height: 1rem; background: currentColor; transform: scale(2.1, 0.1); transition: transform 0.12s linear, background-color var(--t-ui); }
+  /* Off: the five bars lie down and join into one line. */
+  .sound[aria-pressed='false'] i { transition: transform var(--t-ui) var(--ease-settle), background-color var(--t-ui); }
+  .sound[aria-pressed='true'] { box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .sound[aria-pressed='true'] i { background: var(--turquoise); transform: scaleY(0.5); }
+  .sound[aria-pressed='true'] i:nth-child(2), .sound[aria-pressed='true'] i:nth-child(5) { transform: scaleY(0.8); }
+  .sound[aria-pressed='true'] i:nth-child(3) { transform: scaleY(1); }
+  :global(.header[data-day]:not([data-menu-open])) .sound { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.3); }
+  :global(.header[data-day]:not([data-menu-open])) .sound[aria-pressed='true'] i { background: var(--black); }
+  @media (max-width: 24rem) { .slot { margin-right: -0.75rem; } }
+</style>
+
+<script>
+  import '../audio/sound';
+</script>

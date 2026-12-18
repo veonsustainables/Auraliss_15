@@ -30,6 +30,8 @@ Internal links are written with `link()` from `src/lib/link.ts`, so they work at
 | Kiln and Murmur, and what they answer | `src/data/agents.ts` |
 | Services, research, contact form | `src/data/services.ts`, `research.ts`, `contact.ts` |
 | Blog posts | `src/content/blog/`, one `.md` file per post. Remove `placeholder: true` when a post is real. |
+| **Sound files (stems)** | `public/audio/`, as `.mp3`, `.m4a`, `.ogg` or `.wav`. Optional. They play under the generated sound. No code change. |
+| Loudness, brightness and notes of the sound | `src/audio/config.ts` |
 | Colours, type, spacing, timing | `src/styles/tokens.css` and `src/motion/tokens.ts` |
 
 All copy is draft. Anything that starts with "Placeholder" needs real content. While developing, a line under the footer names the files that hold that page's copy.
@@ -62,6 +64,28 @@ Put an empty box in the layout. The stage draws the robot inside it, so it never
 
 `data-scene="dawn"` picks one of the settings in `src/stage/weather.ts`: `dawn`, `corona`, `studio`, `studioLeft`, `hall`, `silk`, `still`, `dusk`, `day`. The light then moves from one section to the next by itself. `data-air='{"auraX":0.4}'` adjusts one value, `data-ground="light"` makes a daylight section, and `data-video="0.5"` shows the background videos there.
 
+## Tune the sound
+
+The sound is made live in the browser, from oscillators and noise. There is no recording, so there is no loop: chords, small notes and filters draw new random values every time.
+
+All settings are in `src/audio/config.ts`. Change a number, save, and switch the sound off and on again.
+
+| Setting | What it does |
+|---|---|
+| `volume` | Loudness of everything. 0.25 is the default. |
+| `brightness` | 0.6 is dark and soft, 1.5 is bright and clear. |
+| `pingDensity` | How often small notes appear. 0 is never, 2 is twice as often. |
+| `root`, `scale` | The key, and the notes that may be used. |
+| `levels` | Balance between pad, drone, air, shimmer, small notes, pulse, character chimes, clicks and your own files. 0 switches a part off. |
+| `scroll` | How much scrolling opens the sound. |
+| `moods` | What each page asks for: brighter, sparser, with a pulse, or settled on one chord. |
+
+Your own files in `public/audio/` are optional. They are played in long pieces that start at random places and melt into each other. Use calm material of 40 seconds or more, in D major or without a clear key. `levels.stems` sets how loud they are.
+
+Browsers allow sound only after a click, tap or key press. A first visit to the home page therefore ends the loader with **Enter with sound** and **Enter muted**. The choice is remembered, so the buttons do not come back, and a remembered "on" starts with the first click. To see the buttons again, delete `auraliss-sound` from the browser's local storage, or open a private window.
+
+`engine.ts` makes the sound, and `sound.ts` tells it about scrolling, sections, pages and characters and runs the button in the header.
+
 ## Change a model
 
 The robots and machines are original shapes described in code, in `scripts/models/`. After a change:
@@ -72,6 +96,10 @@ npm run stills -- ayam
 ```
 
 `models` rebuilds the file in `public/models/`. `stills` photographs it for visitors who see the site without motion. It needs the dev server running on port 4331, and Playwright (`npm i --no-save playwright`).
+
+## Compare two versions
+
+`node qa/shoot.mjs after dist` photographs every page of the built site, and `node qa/compare.mjs before after` lists every difference in text, place, size, font and colour from the frozen version. Both explain themselves at the top of the file. [docs/motion-inventory.md](docs/motion-inventory.md) lists the sequences that exist.
 
 ## How it works
 

@@ -1,5 +1,6 @@
 ---
-/** Shown once, on a full load of the home page, while the stage gets ready. The background boots up behind it. */
+/** Shown once, on a full load of the home page, while the stage gets ready. The background boots up behind it.
+ * When it has finished, a visitor who has not chosen yet is asked how to enter: browsers allow sound only after a click. */
 import Logo from './Logo.astro';
 ---
 
@@ -7,6 +8,10 @@ import Logo from './Logo.astro';
   <Logo size="loader" />
   <p class="count" aria-hidden="true"><span data-loader-count>0</span>%</p>
   <span class="bar" aria-hidden="true"><i data-loader-bar></i></span>
+  <div class="enter" data-enter hidden>
+    <button class="button" type="button" data-enter-with="sound">Enter with sound</button>
+    <button class="button button--line" type="button" data-enter-with="muted">Enter muted</button>
+  </div>
 </div>
 
 <style>
@@ -14,5 +19,9 @@ import Logo from './Logo.astro';
   :global(html.js.loading) .loader { position: fixed; inset: 0; z-index: var(--z-loader); display: grid; place-items: center; }
   .count { position: absolute; left: var(--gutter); bottom: var(--s4); font-size: var(--size-hero); font-weight: 100; line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; font-variation-settings: 'SHRP' 100; }
   .bar { position: absolute; inset: auto 0 0; height: 2px; background: var(--line-soft); }
+  .enter { position: absolute; left: 0; right: 0; top: calc(50% + 4rem); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); padding: 0 var(--gutter); }
+  .enter[hidden] { display: none; }
+  .enter .button { min-height: 2.75rem; }
+  .loader:focus { outline: none; }
   .bar i { display: block; height: 100%; background: var(--turquoise); transform: scaleX(0); transform-origin: left; }
 </style>

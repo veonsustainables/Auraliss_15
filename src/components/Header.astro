@@ -1,6 +1,7 @@
 ---
 import { link, here } from '../lib/link';
 import Logo from './Logo.astro';
+import SoundToggle from './SoundToggle.astro';
 import { nav, site } from '../data/site';
 
 const path = here(Astro.url.pathname);
@@ -8,8 +9,11 @@ const current = (href: string) => (path === href ? 'page' : undefined);
 const inside = (href: string) => href !== '/' && (path === href || path.startsWith(`${href}/`));
 ---
 
-<header class="header" data-header>
+<!-- Kept across pages, so the sound button never blinks or loses its state. The script below updates what is different. -->
+<header class="header" data-header transition:persist="header">
   <a class="brand" href={link('/')} aria-label={`${site.name} home`}><Logo /></a>
+
+  <SoundToggle />
 
   <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>
     <span data-menu-label>Menu</span>
@@ -226,9 +230,24 @@ const inside = (href: string) => href !== '/' && (path === href || path.startsWi
   addEventListener('scroll', onScroll, { passive: true });
   wide.addEventListener('change', () => { setMenu(false); closeDrops(); });
 
+  // The header stays when the page changes. Only the mark of the current page is taken from the new one.
+  document.addEventListener('astro:before-swap', (event) => {
+    const fresh = [...event.newDocument.querySelectorAll('[data-header] [data-nav] a')];
+    document.querySelectorAll('[data-header] [data-nav] a').forEach((a, i) => {
+      for (const name of ['aria-current', 'data-inside']) {
+        const value = fresh[i]?.getAttribute(name);
+        if (value === null || value === undefined) a.removeAttribute(name);
+        else a.setAttribute(name, value);
+      }
+    });
+    closeDrops();
+    if (menuOpen()) setMenu(false);
+  });
+
   document.addEventListener('astro:page-load', () => {
     onScroll();
-    document.querySelectorAll<HTMLElement>('[data-drop]').forEach((item) => {
+    document.querySelectorAll<HTMLElement>('[data-drop]:not([data-ready])').forEach((item) => {
+      item.dataset.ready = '';
       item.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && canHover.matches && wide.matches && setDrop(item, true));
       item.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && wide.matches && setDrop(item, false));
       item.addEventListener('focusout', (e) => wide.matches && !item.contains(e.relatedTarget as Node | null) && setDrop(item, false));

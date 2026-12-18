@@ -2,6 +2,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { hasChosen, setSound } from '../audio/sound';
 import { mood, resetScore } from '../stage/score';
 import type { Stage } from '../stage';
 import { startCursor } from './cursor';
@@ -97,9 +98,35 @@ function runLoader() {
   return async () => {
     if (!el || !root.classList.contains('loading')) return;
     await gsap.to(shown, { value: 100, duration: 0.35, ease: 'power2.out', overwrite: true, onUpdate: draw });
+    const asked = !hasChosen();
+    if (asked) await choose(el);
     root.classList.remove('loading');
     el.remove();
+    return asked;
   };
+}
+/** "Enter with sound" or "Enter muted". The click is what allows the sound to start. */
+function choose(el: HTMLElement) {
+  const box = el.querySelector<HTMLElement>('[data-enter]')!, rest = document.querySelectorAll('.skip, [data-header], main, footer');
+  box.hidden = false;
+  // Nothing behind the loader can be reached with the keyboard until it is gone.
+  rest.forEach((e) => e.toggleAttribute('inert', true));
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-label', 'Choose how to enter');
+  el.tabIndex = -1;
+  el.focus({ preventScroll: true });
+  gsap.from(box.children, { opacity: 0, y: 14, duration: time.ui, ease: ease.settle, stagger: 0.08, clearProps: 'all' });
+  return new Promise<void>((done) => {
+    const enter = (sound: boolean) => {
+      document.removeEventListener('keydown', key);
+      setSound(sound);
+      rest.forEach((e) => e.toggleAttribute('inert', false));
+      done();
+    };
+    const key = (event: KeyboardEvent) => { if (event.key === 'Escape') enter(false); };
+    document.addEventListener('keydown', key);
+    box.addEventListener('click', (event) => { const b = (event.target as Element).closest<HTMLElement>('[data-enter-with]'); if (b) enter(b.dataset.enterWith === 'sound'); });
+  });
 }
 
 /* ---------- pages ---------- */
@@ -139,7 +166,10 @@ async function build() {
     // Never hold a visitor on the loader for long: the robots can join a moment later.
     await Promise.race([shown, new Promise((r) => setTimeout(r, 4500))]);
     if (mine !== visit) return;
-    await finish();
+    const waited = await finish();
+    if (mine !== visit) return;
+    // Whoever came in while the visitor was choosing comes in again, now that somebody is watching.
+    if (waited && root.classList.contains('stage-on')) void stage?.setPage();
     lockScroll(false);
   }
   page = gsap.context(() => {
@@ -150,7 +180,7 @@ async function build() {
   });
   onScreen.disconnect();
   document.querySelectorAll('.card, .frame').forEach((el) => onScreen.observe(el));
-  if (first) gsap.from('[data-header] .brand, [data-header] .item, [data-header] [data-menu-button]', { autoAlpha: 0, y: -14, duration: time.reveal, ease: ease.settle, stagger: 0.04, clearProps: 'all' });
+  if (first) gsap.from('[data-header] .brand, [data-sound-slot], [data-header] .item, [data-header] [data-menu-button]', { autoAlpha: 0, y: -14, duration: time.reveal, ease: ease.settle, stagger: 0.04, clearProps: 'all' });
   ScrollTrigger.refresh();
   // The light comes up once everything is in place.
   void shown.then(() => { if (mine === visit) gsap.to(mood, { dark: 0, duration: first ? 2.6 : 1.5, ease: 'power2.out', overwrite: true }); });
